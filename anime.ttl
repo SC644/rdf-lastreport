@@ -1,0 +1,113 @@
+@prefix ex: <http://example.org/anime#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Anime a rdfs:Class ;
+    rdfs:label "アニメ"@ja .
+
+ex:Director a rdfs:Class ;
+    rdfs:label "監督"@ja .
+
+ex:Genre a rdfs:Class ;
+    rdfs:label "ジャンル"@ja .
+
+ex:Movie a rdfs:Class ;
+    rdfs:label "映画"@ja ;
+    rdfs:subClassOf ex:Anime .
+
+ex:Studio a rdfs:Class ;
+    rdfs:label "制作スタジオ"@ja .
+
+ex:TVSeries a rdfs:Class ;
+    rdfs:label "テレビシリーズ"@ja ;
+    rdfs:subClassOf ex:Anime .
+
+ex:VoiceActor a rdfs:Class ;
+    rdfs:label "声優"@ja .
+
+ex:DemonSlayer a ex:TVSeries ;
+    rdfs:label "鬼滅の刃"@ja ;
+    ex:hasDirector ex:HaruoSotozaki ;
+    ex:hasGenre ex:Fantasy ;
+    ex:hasVoiceActor ex:NatsukiHanae ;
+    ex:producedBy ex:ufotable ;
+    ex:releaseYear "2019"^^xsd:gYear .
+
+ex:OnePiece a ex:TVSeries ;
+    rdfs:label "ワンピース"@ja ;
+    ex:hasDirector ex:KounosukeUda ;
+    ex:hasGenre ex:Adventure ;
+    ex:hasVoiceActor ex:MayumiTanaka ;
+    ex:producedBy ex:ToeiAnimation ;
+    ex:releaseYear "1999"^^xsd:gYear .
+
+ex:YourName a ex:Movie ;
+    rdfs:label "君の名は。"@ja ;
+    ex:hasDirector ex:MakotoShinkai ;
+    ex:hasGenre ex:Romance ;
+    ex:hasVoiceActor ex:RyunosukeKamiki ;
+    ex:producedBy ex:CoMixWaveFilms ;
+    ex:releaseYear "2016"^^xsd:gYear .
+
+ex:hasDirector a rdf:Property ;
+    rdfs:label "監督"@ja ;
+    rdfs:domain ex:Anime ;
+    rdfs:range ex:Director .
+
+ex:hasGenre a rdf:Property ;
+    rdfs:label "ジャンル"@ja ;
+    rdfs:domain ex:Anime ;
+    rdfs:range ex:Genre .
+
+ex:hasVoiceActor a rdf:Property ;
+    rdfs:label "出演声優"@ja ;
+    rdfs:domain ex:Anime ;
+    rdfs:range ex:VoiceActor .
+
+ex:producedBy a rdf:Property ;
+    rdfs:label "制作"@ja ;
+    rdfs:domain ex:Anime ;
+    rdfs:range ex:Studio .
+
+ex:releaseYear a rdf:Property ;
+    rdfs:label "公開年"@ja ;
+    rdfs:domain ex:Anime ;
+    rdfs:range xsd:gYear .
+
+ex:Adventure a ex:Genre ;
+    rdfs:label "冒険"@ja .
+
+ex:CoMixWaveFilms a ex:Studio ;
+    rdfs:label "コミックス・ウェーブ・フィルム"@ja .
+
+ex:Fantasy a ex:Genre ;
+    rdfs:label "ファンタジー"@ja .
+
+ex:HaruoSotozaki a ex:Director ;
+    rdfs:label "外崎春雄"@ja .
+
+ex:KounosukeUda a ex:Director ;
+    rdfs:label "宇田鋼之介"@ja .
+
+ex:MakotoShinkai a ex:Director ;
+    rdfs:label "新海誠"@ja .
+
+ex:MayumiTanaka a ex:VoiceActor ;
+    rdfs:label "田中真弓"@ja .
+
+ex:NatsukiHanae a ex:VoiceActor ;
+    rdfs:label "花江夏樹"@ja .
+
+ex:Romance a ex:Genre ;
+    rdfs:label "恋愛"@ja .
+
+ex:RyunosukeKamiki a ex:VoiceActor ;
+    rdfs:label "神木隆之介"@ja .
+
+ex:ToeiAnimation a ex:Studio ;
+    rdfs:label "東映アニメーション"@ja .
+
+ex:ufotable a ex:Studio ;
+    rdfs:label "ufotable"@ja .
+
